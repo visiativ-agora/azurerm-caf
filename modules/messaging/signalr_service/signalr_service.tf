@@ -21,6 +21,17 @@ resource "azurerm_signalr_service" "signalr_service" {
   service_mode              = try(var.settings.service_mode, null)
   live_trace_enabled        = try(var.settings.live_trace_enabled, null)
 
+  dynamic "live_trace" {
+    for_each = try(var.settings.live_trace, null) != null ? [var.settings.live_trace] : []
+
+    content {
+      enabled                   = try(live_trace.value.enabled, true)
+      messaging_logs_enabled    = try(live_trace.value.messaging_logs_enabled, true)
+      connectivity_logs_enabled = try(live_trace.value.connectivity_logs_enabled, true)
+      http_request_logs_enabled = try(live_trace.value.http_request_logs_enabled, true)
+    }
+  }
+
   sku {
     name     = var.settings.sku.name
     capacity = var.settings.sku.capacity
