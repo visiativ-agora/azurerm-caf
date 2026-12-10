@@ -76,19 +76,8 @@ resource "azurerm_signalr_service_network_acl" "signalr_network_acl" {
     denied_request_types  = try(var.settings.network_acl.public_network.denied_request_types, null)
   }
 
-
-  # dynamic "private_endpoint" {
-  #   for_each = try(var.settings.network_acl.private_endpoint, null) != null ? [1] : []
-
-  #   content {
-  #     id                    = var.remote_objects.private_endpoint_id
-  #     allowed_request_types = try(var.settings.network_acl.private_endpoint.allowed_request_types, null)
-  #     denied_request_types  = try(var.settings.network_acl.private_endpoint.denied_request_types, null)
-  #   }
-  # }
-
   dynamic "private_endpoint" {
-    for_each = try(var.settings.network_acl.private_endpoints, {})
+    for_each = local.private_endpoints_acl
 
     content {
       id                    = private_endpoint.value.id
