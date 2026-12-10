@@ -71,7 +71,7 @@ resource "azurerm_cognitive_account" "service" {
     }
   }
 
-
+  project_management_enabled                   = try(var.settings.project_management_enabled, false)
   outbound_network_access_restricted           = try(var.settings.outbound_network_access_restricted, false)
   public_network_access_enabled                = try(var.settings.public_network_access_enabled, true)
   qna_runtime_endpoint                         = var.settings.kind == "QnAMaker" ? var.settings.qna_runtime_endpoint : try(var.settings.qna_runtime_endpoint, null)
