@@ -21,7 +21,7 @@ azurerm_application_insights = {
     daily_data_cap_notifications_disabled = false
     retention_in_days                     = 180
     sampling_percentage                   = 50
-    disable_ip_masking                    = true
+    ip_masking_enabled                    = false
   }
   ios = {
     name               = "tf-test-appinsights-ios"
