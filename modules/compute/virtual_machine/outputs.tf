@@ -61,15 +61,16 @@ output "nic_id" {
 output "nics" {
   value = {
     for key, value in var.settings.networking_interfaces : key => {
-      id   = azurerm_network_interface.nic[key].id
-      name = azurerm_network_interface.nic[key].name
+      id             = azurerm_network_interface.nic[key].id
+      name           = azurerm_network_interface.nic[key].name
+      ip_configuration = azurerm_network_interface.nic[key].ip_configuration
     }
   }
 }
 
 output "data_disks" {
   value = {
-    for key, value in lookup(var.settings, "data_disks", {}) : key => azurerm_managed_disk.disk[key].id
+    for key, value in lookup(var.settings, "data_disks", {}) : key => try(value.restored_disk_id, null) != null ? value.restored_disk_id : azurerm_managed_disk.disk[key].id
   }
 }
 
